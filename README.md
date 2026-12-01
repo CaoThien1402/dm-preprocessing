@@ -47,7 +47,7 @@ Dữ liệu thô **không** được lưu trong repository. Notebook tự tải 
 ├── pyproject.toml            # khai báo thư viện (quản lý bằng uv)
 ├── uv.lock                   # phiên bản cụ thể của toàn bộ thư viện
 ├── .python-version           # Python 3.12
-├── src/dmprep/               # mã phụ trợ: cấu hình, tải và đọc dữ liệu
+├── src/dmprep/               # mã phụ trợ: cấu hình, đọc dữ liệu, và các phương pháp tự cài đặt (PP, Word2Vec, word cloud, đồ thị)
 │   ├── config.py             # đường dẫn, seed, phiên bản dataset, tham số dùng chung
 │   └── data.py               # tải dữ liệu Kaggle, đọc S&P 500 và IMDB
 ├── book/                     # nguồn của Jupyter Book
@@ -112,13 +112,14 @@ uv sync
 
 Jupyter Book 2 cần thêm **Node.js ≥ 20** ([tải tại đây](https://nodejs.org/)).
 
-Ngoài các thư viện đề cho phép, đồ án dùng thêm 3 thư viện vì không có công cụ tương đương trong danh sách:
+**Thư viện.** Theo đề, đồ án chỉ dùng các thư viện trong danh sách được phép (numpy, pandas, matplotlib, seaborn, scikit-learn, scipy, statsmodels, nltk, PyTorch, thư viện tải dữ liệu Kaggle/Hugging Face), cộng thêm 3 thư viện mà chính đề yêu cầu dùng trong mô tả kỹ thuật: `holidays` (ngày lễ), `tokenizers` của HuggingFace (BPE) và `sentence-transformers` (mô hình `all-MiniLM-L6-v2`, phần nâng cao). Những phương pháp đề yêu cầu nhưng không có thư viện được phép tương ứng được **tự cài đặt** bằng các thư viện được phép, mã nằm trong [`src/dmprep/`](src/dmprep/):
 
-| Thư viện | Dùng cho | Lý do |
+| Phương pháp | Tự cài đặt bằng | Mã |
 |---|---|---|
-| `arch` | Kiểm định Phillips-Perron | `statsmodels` có ADF và KPSS nhưng không có PP |
-| `gensim` | Word2Vec | Đề yêu cầu huấn luyện Word2Vec trên chính tập dữ liệu |
-| `networkx` | Đồ thị có hướng Granger | Vẽ đồ thị nhân quả [Nâng cao] |
+| Kiểm định Phillips-Perron (PP) | `statsmodels`, `numpy` | `unitroot.py` (đã đối chiếu với thư viện `arch` trên 24 chuỗi và cấu hình xu hướng, sai khác lớn nhất 3e-13) |
+| Word2Vec skip-gram, lấy mẫu âm | `PyTorch`, `numpy` | `word2vec.py` |
+| Word cloud | `matplotlib` | `viz.py` (`draw_wordcloud`) |
+| Đồ thị có hướng Granger | `matplotlib` | `viz.py` (`draw_digraph`) |
 
 **Kaggle:** dataset công khai thường tải được không cần đăng nhập. Nếu `kagglehub` báo lỗi xác thực, tạo API token tại *kaggle.com → Settings → API → Create New Token* rồi đặt file `kaggle.json` vào `~/.kaggle/` (Windows: `C:\Users\<tên>\.kaggle\`). **Không commit file này.**
 

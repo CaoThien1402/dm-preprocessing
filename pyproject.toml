@@ -16,13 +16,10 @@ dependencies = [
     "scipy>=1.11",
     "scikit-learn>=1.4",
     "statsmodels>=0.14",       # ADF, KPSS, ACF/PACF, STL, Ljung-Box, Granger
-    # Phillips-Perron test (statsmodels không có PP)
-    # Đồ thị có hướng cho Granger causality
     "holidays>=0.50",          # Lịch nghỉ của sàn NYSE
     # --- Văn bản ---
     "nltk>=3.8",
     "tokenizers>=0.19",        # BPE của HuggingFace
-    # Word2Vec
     "sentence-transformers>=3.0",
     # --- Deep learning (Autoencoder 1D, Sentence Transformer) ---
     "torch>=2.3",

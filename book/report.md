@@ -159,7 +159,7 @@ Mọi phân tích khám phá chỉ dùng tập train (39.662 review).
 
 **Nhận xét phê bình.**
 - **Hai lớp không khác nhau về độ dài** (mọi p > 0.05; khoảng tin cậy chứa 0 và |rank-biserial| ≤ 0.024), nên độ dài không phải đặc trưng phân biệt. Phân phối lệch phải mạnh (skewness 2.17) nên dùng kiểm định phi tham số; kết luận không đổi sau khi bỏ thẻ HTML (thẻ này có ở 58.4% review).
-- **Top-50 từ không phân biệt được cảm xúc**: 46/50 từ chung, và 46/50 từ của mỗi lớp là stop words hoặc `br` (token HTML `br` chiếm 1.73% số token). Log-odds có tiên nghiệm lại cho thấy các từ chức năng mang tín hiệu mạnh: *no* (z = -39.9), *just* (-35.1), *even* (-33.2) nghiêng negative, *and* (+41.9) nghiêng positive.
+- **Top-50 từ không phân biệt được cảm xúc**: 46/50 từ chung, và 45/50 từ của mỗi lớp là stop words hoặc `br` (token HTML `br` chiếm 1.73% số token). Log-odds có tiên nghiệm lại cho thấy các từ chức năng mang tín hiệu mạnh: *no* (z = -39.9), *just* (-35.1), *even* (-33.2) nghiêng negative, *and* (+41.9) nghiêng positive.
 - **TTR phụ thuộc độ dài văn bản** nên không so sánh được nếu không cố định số token: TTR toàn lớp là 0.01689 (positive) và 0.01638 (negative), nhưng trên cùng 2.293.505 token là 0.02571 và 0.02451. Hai cách đo cho chiều ngược nhau: positive có vốn từ chung rộng hơn nhưng TTR trong từng review (100 token đầu) thấp hơn một chút (rank-biserial -0.0643); cả hai đều nhỏ về thực tế.
 - **Zipf chỉ đúng gần đúng:**
 
@@ -243,11 +243,11 @@ Mọi thứ cần học (từ vựng, IDF, Word2Vec) chỉ fit trên train; hìn
 | TF-IDF (1-gram) | 32.951 | 0.997056 | 0.1242 ± 0.0081 | 0.0025 | 0.8854 |
 | TF-IDF (1-2 gram) | 143.441 | 0.999052 | 0.1309 ± 0.0061 | 0.0014 | 0.8941 |
 | TF-IDF (1-3 gram) | 158.199 | 0.999122 | 0.1306 ± 0.0057 | 0.0014 | 0.8949 |
-| Word2Vec (trung bình) | 100 | 0.000000 | 0.1905 ± 0.0160 | 0.0713 | 0.8805 |
+| Word2Vec (trung bình) | 100 | 0.000000 | 0.1920 ± 0.0158 | 0.0720 | 0.8823 |
 | Sentence Transformer | 384 | 0 | 0.1016 ± 0.0131 | 0.0157 | 0.8179 |
 
 **Nhận xét phê bình.**
-- **Không biểu diễn nào tách cảm xúc trong không gian không giám sát:** mọi Cohen d dưới 0.2 và silhouette gần 0 (cao nhất Word2Vec: 0.0713). Độ giống nhau giữa hai review chủ yếu do chủ đề quyết định. Silhouette thấp **không có nghĩa bài toán khó**: bộ phân loại có nhãn vẫn đạt F1 trên 0.88, vì nó tìm được hướng phân tách mà khoảng cách không giám sát không thấy. Cosine thô không so sánh được giữa các biểu diễn (nền từ 0.015 với TF-IDF đến 0.927 với Word2Vec) nên so bằng Cohen d.
+- **Không biểu diễn nào tách cảm xúc trong không gian không giám sát:** mọi Cohen d dưới 0.2 và silhouette gần 0 (cao nhất Word2Vec: 0.0720). Độ giống nhau giữa hai review chủ yếu do chủ đề quyết định. Silhouette thấp **không có nghĩa bài toán khó**: bộ phân loại có nhãn vẫn đạt F1 trên 0.88, vì nó tìm được hướng phân tách mà khoảng cách không giám sát không thấy. Cosine thô không so sánh được giữa các biểu diễn (nền từ 0.015 với TF-IDF đến 0.928 với Word2Vec) nên so bằng Cohen d.
 - **Đánh đổi số chiều và độ thưa:** TF-IDF có 32.951 đến 158.199 chiều và trên 99.7% phần tử bằng 0; thêm trigram gần như không đổi gì (chỉ thêm 14.758 chiều). Word2Vec chỉ 100 chiều, dày đặc, nắm đồng nghĩa (*terrible* gần *horrible*) nhưng cũng đặt *good* gần *bad*, vì tương đồng của nó là về ngữ cảnh chứ không phải cực tính.
 - **TF-IDF với bigram mạnh nhất với bộ phân loại tuyến tính**; bigram tốt hơn unigram có ý nghĩa (McNemar p = 1.7e-6), trigram không thêm gì.
 
@@ -369,7 +369,7 @@ Tiền xử lý tốt không phải là áp dụng nhiều kỹ thuật mà là 
 **Phần mềm**
 - Pedregosa, F. et al. (2011). Scikit-learn: machine learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
 - Seabold, S., Perktold, J. (2010). statsmodels: econometric and statistical modeling with Python. *Proceedings of the 9th Python in Science Conference*.
-- Řehůřek, R., Sojka, P. (2010). Software framework for topic modelling with large corpora. *Proceedings of the LREC Workshop on New Challenges for NLP Frameworks*, 45–50 (gensim).
+- Paszke, A. et al. (2019). PyTorch: an imperative style, high-performance deep learning library. *Advances in Neural Information Processing Systems*, 32 (dùng để tự cài đặt Word2Vec).
 - Bird, S., Klein, E., Loper, E. (2009). *Natural Language Processing with Python*. O'Reilly (NLTK).
-- Sheppard, K. *arch: ARCH models and unit-root tests in Python* (kiểm định Phillips–Perron).
-- Hugging Face *tokenizers*, *sentence-transformers*, `holidays`, `wordcloud`, `networkx`, `kagglehub`, `uv`, Jupyter Book 2 / MyST (tài liệu chính thức của từng thư viện).
+- Hugging Face *tokenizers*, *sentence-transformers*, `holidays`, `kagglehub`, `uv`, Jupyter Book 2 / MyST (tài liệu chính thức của từng thư viện).
+- Các thuật toán không có trong danh sách thư viện của đề được **tự cài đặt** bằng các thư viện được phép (mã trong `src/dmprep/`): kiểm định Phillips–Perron (statsmodels, numpy), Word2Vec skip-gram với lấy mẫu âm (PyTorch), word cloud và đồ thị có hướng (matplotlib).

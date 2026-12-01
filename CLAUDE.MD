@@ -23,8 +23,8 @@
 - Quản lý môi trường **chỉ bằng uv**. Thêm thư viện bằng `uv add <pkg>`, không dùng `pip install`. Luôn commit `uv.lock`.
 - Python 3.12 (theo `.python-version`). Jupyter Book 2 (MyST) cần Node.js ≥ 20.
 - **Thư viện được đề cho phép:** numpy, pandas, matplotlib, seaborn, scikit-learn, scipy, statsmodels, nltk hoặc spacy, missingno, imbalanced-learn, thư viện tải dữ liệu từ Hugging Face/Kaggle, TensorFlow/PyTorch.
-- Thư viện mà **đề có nhắc đến** trong mô tả kỹ thuật (được dùng): `holidays`, `tokenizers` (HuggingFace), `sentence-transformers`, `wordcloud`.
-- Thư viện **ngoài danh sách** đang dùng, cần sinh viên xác nhận với trợ giảng: `gensim` (Word2Vec), `arch` (Phillips-Perron), `networkx` (đồ thị Granger). **Không thêm thư viện mới ngoài các nhóm trên** khi chưa hỏi sinh viên. Nếu thêm, ghi lý do vào README.
+- Thư viện mà **đề yêu cầu dùng đích danh** trong mô tả kỹ thuật (được dùng): `holidays`, `tokenizers` (HuggingFace), `sentence-transformers`.
+- **Chỉ được dùng thư viện trong danh sách của đề** (thầy xác nhận: phương pháp không có trong thư viện cho phép thì phải tự cài đặt bằng các thư viện đã cho). Vì vậy `gensim`, `arch`, `networkx`, `wordcloud` đã được gỡ và thay bằng mã tự cài đặt trong `src/dmprep/` (`word2vec.py`, `unitroot.py`, `viz.py`). **Không thêm thư viện mới ngoài các nhóm trên.**
 
 ## 3. Cấu trúc repo và notebook
 
