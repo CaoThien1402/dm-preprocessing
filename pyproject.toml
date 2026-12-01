@@ -21,7 +21,6 @@ dependencies = [
     "holidays>=0.50",          # Lịch nghỉ của sàn NYSE
     # --- Văn bản ---
     "nltk>=3.8",
-    "wordcloud>=1.9",
     "tokenizers>=0.19",        # BPE của HuggingFace
     "gensim>=4.3.3",           # Word2Vec
     "sentence-transformers>=3.0",

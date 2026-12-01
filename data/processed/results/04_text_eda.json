@@ -106,8 +106,8 @@
   "html_extra_tokens_mean": 3.9237910189982728,
   "top50_shared": 46,
   "top50_stopwords": {
-    "positive": 46,
-    "negative": 46
+    "positive": 45,
+    "negative": 45
   },
   "top50_positive": [
     "the",
