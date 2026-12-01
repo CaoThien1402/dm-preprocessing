@@ -7,31 +7,31 @@
       "số chiều": 32951.0,
       "nnz / review": 96.99969746,
       "sparsity ratio": 0.99705624,
-      "thời gian fit (s)": 5.04704499
+      "thời gian fit (s)": 5.25221133
     },
     "TF-IDF (1-gram)": {
       "số chiều": 32951.0,
       "nnz / review": 96.99969746,
       "sparsity ratio": 0.99705624,
-      "thời gian fit (s)": 5.75481868
+      "thời gian fit (s)": 5.40919209
     },
     "TF-IDF (1-2 gram)": {
       "số chiều": 143441.0,
       "nnz / review": 135.99455426,
       "sparsity ratio": 0.99905191,
-      "thời gian fit (s)": 16.58055639
+      "thời gian fit (s)": 16.95104885
     },
     "TF-IDF (1-3 gram)": {
       "số chiều": 158199.0,
       "nnz / review": 138.97398144,
       "sparsity ratio": 0.99912152,
-      "thời gian fit (s)": 21.56836104
+      "thời gian fit (s)": 27.07112074
     },
     "Word2Vec (trung bình)": {
       "số chiều": 100.0,
       "nnz / review": 100.0,
       "sparsity ratio": 0.0,
-      "thời gian fit (s)": 142.36980939
+      "thời gian fit (s)": 208.28417182
     }
   },
   "w2v_vocab": 36875,
@@ -40,37 +40,37 @@
     "good": [
       "decent",
       "great",
+      "awsome",
       "bad",
-      "downsides",
-      "godawful"
+      "alright"
     ],
     "bad": [
       "terrible",
       "awful",
-      "horrible",
       "lousy",
+      "horrible",
       "good"
     ],
     "terrible": [
       "horrible",
       "awful",
       "horrendous",
-      "abysmal",
-      "lousy"
+      "horrid",
+      "abysmal"
     ],
     "boring": [
-      "tedious",
       "dull",
       "uneventful",
-      "pointless",
-      "uninteresting"
+      "uninteresting",
+      "tedious",
+      "insufferably"
     ],
     "excellent": [
-      "outstanding",
       "superb",
-      "terrific",
+      "outstanding",
       "fantastic",
-      "great"
+      "terrific",
+      "wonderful"
     ]
   },
   "cosine_table": {
@@ -107,12 +107,12 @@
       "SD(d) giữa 10 tập": 0.00574228
     },
     "Word2Vec (trung bình)": {
-      "cos cùng lớp (TB)": 0.92654049,
-      "cos khác lớp (TB)": 0.92074907,
-      "Δ (TB)": 0.00579142,
-      "Cohen d (TB)": 0.19049478,
-      "SD(Δ) giữa 10 tập": 0.00046859,
-      "SD(d) giữa 10 tập": 0.0159507
+      "cos cùng lớp (TB)": 0.9278897,
+      "cos khác lớp (TB)": 0.92214835,
+      "Δ (TB)": 0.00574138,
+      "Cohen d (TB)": 0.1920246,
+      "SD(Δ) giữa 10 tập": 0.00044751,
+      "SD(d) giữa 10 tập": 0.01583334
     }
   },
   "silhouette_true_labels": {
@@ -120,7 +120,7 @@
     "TF-IDF (1-gram)": 0.0024825040994029407,
     "TF-IDF (1-2 gram)": 0.001449694752465447,
     "TF-IDF (1-3 gram)": 0.0013892532235815335,
-    "Word2Vec (trung bình)": 0.07133578509092331,
+    "Word2Vec (trung bình)": 0.07199564576148987,
     "Sentence Transformer": 0.015721064060926437
   },
   "st_dim": 384,
@@ -164,13 +164,13 @@
       "silhouette (nhãn cảm xúc)": 0.00138925
     },
     "Word2Vec (trung bình)": {
-      "cos cùng lớp (TB)": 0.92654049,
-      "cos khác lớp (TB)": 0.92074907,
-      "Δ (TB)": 0.00579142,
-      "Cohen d (TB)": 0.19049478,
-      "SD(Δ) giữa 10 tập": 0.00046859,
-      "SD(d) giữa 10 tập": 0.0159507,
-      "silhouette (nhãn cảm xúc)": 0.07133579
+      "cos cùng lớp (TB)": 0.9278897,
+      "cos khác lớp (TB)": 0.92214835,
+      "Δ (TB)": 0.00574138,
+      "Cohen d (TB)": 0.1920246,
+      "SD(Δ) giữa 10 tập": 0.00044751,
+      "SD(d) giữa 10 tập": 0.01583334,
+      "silhouette (nhãn cảm xúc)": 0.07199565
     },
     "Sentence Transformer": {
       "cos cùng lớp (TB)": 0.29775718,
@@ -229,9 +229,9 @@
     },
     "Word2Vec (trung bình)": {
       "C (CV)": 1.0,
-      "F1 CV (10k)": 0.88274233,
-      "F1 test": 0.88048048,
-      "accuracy test": 0.87958854
+      "F1 CV (10k)": 0.88199381,
+      "F1 test": 0.88225903,
+      "accuracy test": 0.8810004
     },
     "Sentence Transformer": {
       "C (CV)": 1.0,

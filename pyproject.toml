@@ -22,7 +22,7 @@ dependencies = [
     # --- Văn bản ---
     "nltk>=3.8",
     "tokenizers>=0.19",        # BPE của HuggingFace
-    "gensim>=4.3.3",           # Word2Vec
+    # Word2Vec
     "sentence-transformers>=3.0",
     # --- Deep learning (Autoencoder 1D, Sentence Transformer) ---
     "torch>=2.3",
