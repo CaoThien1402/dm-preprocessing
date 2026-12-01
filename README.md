@@ -150,7 +150,7 @@ uv run jupyter-book start
 uv run jupyter-book build --html
 ```
 
-> Notebook phải được chạy theo thứ tự 01 → 06 (xem bảng luồng dữ liệu ở mục 2). Chạy lại toàn bộ mất khoảng 32 phút (đo ngày 29/11/2026 trên một bản clone sạch, chỉ CPU, các notebook chạy lần lượt): chương 1 khoảng 15 giây, chương 2 khoảng 3 phút, chương 3 khoảng 2 phút, chương 4 khoảng 1 phút, chương 5 khoảng 10 phút, chương 6 khoảng 16 phút (huấn luyện Word2Vec và mã hóa Sentence Transformer). Thời gian phụ thuộc cấu hình máy và lần tải dữ liệu đầu tiên. Mọi kết quả ngẫu nhiên đều dùng `config.SEED`, nên chạy lại cho cùng kết quả.
+> Notebook phải được chạy theo thứ tự 01 → 06 (xem bảng luồng dữ liệu ở mục 2). Chạy lại toàn bộ mất khoảng 34 phút (đo ngày 01/12/2026 trên một bản clone sạch, chỉ CPU, các notebook chạy lần lượt): chương 1 khoảng 25 giây, chương 2 khoảng 3 phút, chương 3 khoảng 2 phút, chương 4 khoảng 1 phút, chương 5 khoảng 10 phút, chương 6 khoảng 18 phút (huấn luyện Word2Vec tự cài đặt và mã hóa Sentence Transformer). Thời gian phụ thuộc cấu hình máy và lần tải dữ liệu đầu tiên. Mọi kết quả ngẫu nhiên đều dùng `config.SEED`, nên chạy lại cho cùng kết quả.
 
 **Khi đổi phiên bản dataset** (`SP500_VERSION`, `IMDB_VERSION`) hoặc `TS_END`: phải xóa `data/raw/sp500/`, `data/processed/sp500_long.parquet` (và `data/raw/imdb/` với IMDB), vì bộ nhớ đệm không gắn với phiên bản và sẽ lặng lẽ dùng dữ liệu cũ.
 
