@@ -17,7 +17,7 @@ dependencies = [
     "scikit-learn>=1.4",
     "statsmodels>=0.14",       # ADF, KPSS, ACF/PACF, STL, Ljung-Box, Granger
     "arch>=7.0",               # Phillips-Perron test (statsmodels không có PP)
-    "networkx>=3.2",           # Đồ thị có hướng cho Granger causality
+    # Đồ thị có hướng cho Granger causality
     "holidays>=0.50",          # Lịch nghỉ của sàn NYSE
     # --- Văn bản ---
     "nltk>=3.8",
