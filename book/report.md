@@ -24,20 +24,20 @@
 
 ### Điền khoảng trống
 
-Tạo nhân tạo 5% khoảng trống MCAR (264 điểm) rồi so sánh 5 phương pháp (đề yêu cầu 4 nhóm, trong đó đa thức có bậc 2 và 3). Ljung–Box chạy trên log-return của chuỗi sau khi điền; chuỗi gốc cho Q = 34.92.
+Tạo nhân tạo 5% khoảng trống MCAR (264 điểm) rồi so sánh 5 phương pháp (đề yêu cầu 4 nhóm, trong đó đa thức có bậc 2 và 3). Ljung–Box (h = 10) chạy trên **phần dư nội suy** (giá thật trừ giá điền tại các vị trí bị xóa, theo thứ tự thời gian), theo yêu cầu của đề; ta báo thêm phần dư tương đối (chia cho giá) và phép đo phụ trên log-return của chuỗi sau khi điền (chuỗi gốc cho Q = 34.92).
 
-| Phương pháp | MAE (1 mặt nạ) | RMSE (1 mặt nạ) | Q Ljung–Box (h=10) | MAE, 30 mặt nạ (TB ± SD) | RMSE, 30 mặt nạ (TB) | Số lần MAE nhỏ nhất |
-|---|---|---|---|---|---|---|
-| forward fill | 0.7510 | 1.6071 | 28.73 | 0.7639 ± 0.0853 | 1.6060 | 0 |
-| tuyến tính | 0.5595 | 1.1198 | 27.87 | 0.5430 ± 0.0644 | 1.1306 | 29 |
-| đa thức bậc 2 | 0.5664 | 1.1673 | 32.13 | 0.6236 ± 0.0846 | 1.2981 | 1 |
-| đa thức bậc 3 | 0.5345 | 1.1156 | 31.30 | 0.6026 ± 0.0870 | 1.2716 | 0 |
-| cubic spline | 0.5367 | 1.1475 | 32.36 | 0.6101 ± 0.0671 | 1.2663 | 0 |
+| Phương pháp | MAE (1 mặt nạ) | RMSE (1 mặt nạ) | Q Ljung–Box phần dư (USD) | Q Ljung–Box phần dư tương đối | MAE, 30 mặt nạ (TB ± SD) | RMSE, 30 mặt nạ (TB) | Số lần MAE nhỏ nhất |
+|---|---|---|---|---|---|---|---|
+| forward fill | 0.7510 | 1.6071 | 52.52 | 11.13 | 0.7639 ± 0.0853 | 1.6060 | 0 |
+| tuyến tính | 0.5595 | 1.1198 | 29.74 | 10.51 | 0.5430 ± 0.0644 | 1.1306 | 29 |
+| đa thức bậc 2 | 0.5664 | 1.1673 | 46.58 | 8.98 | 0.6236 ± 0.0846 | 1.2981 | 1 |
+| đa thức bậc 3 | 0.5345 | 1.1156 | 32.19 | 10.90 | 0.6026 ± 0.0870 | 1.2716 | 0 |
+| cubic spline | 0.5367 | 1.1475 | 30.54 | 9.94 | 0.6101 ± 0.0671 | 1.2663 | 0 |
 
 **Nhận xét phê bình.**
 - **Nội suy tuyến tính thắng**: MAE trung bình 0.5430, và đa thức bậc 3 kém hơn 11.0%, forward fill kém hơn 40.7%. Lý do có cơ sở lý thuyết: PACF của giá chỉ có lag 1 vượt dải (chương 1), tức giá gần như bước đi ngẫu nhiên, mà với bước đi ngẫu nhiên kỳ vọng của điểm nằm giữa hai điểm đã biết chính là điểm trên đoạn thẳng nối chúng. Các đường cong bậc cao tìm "độ cong" không tồn tại và chỉ thêm phương sai.
 - **Một mặt nạ ngẫu nhiên có thể cho kết luận ngược.** Với mặt nạ mặc định, đa thức bậc 3 (0.5345) và cubic spline (0.5367) thấp hơn tuyến tính (0.5595); chỉ khi lặp 30 mặt nạ mới thấy tuyến tính thắng 29/30 lần. Đây là lý do mọi so sánh ở đây đều có độ biến thiên đi kèm.
-- **Ljung–Box không phân biệt được các phương pháp.** Mọi p-value đều dưới 0.05, kể cả chuỗi gốc (Q = 34.92), nên tiêu chí hợp lý là độ lệch của Q so với chuỗi gốc (từ 7% đến 20% thấp hơn), một chênh lệch nhỏ.
+- **Phần dư nội suy không phải nhiễu trắng.** Ljung–Box bác bỏ H0 (không tự tương quan) ở cả 5 phương pháp với phần dư tính theo USD (Q từ 29.74 ở tuyến tính đến 52.52 ở forward fill), và ở 76.7% đến 90.0% số mặt nạ khi lặp 30 lần (kỳ vọng 5% nếu phần dư độc lập). Khi chia cho giá (phần dư tương đối), mặt nạ chính không còn bị bác bỏ (p từ 0.3473 đến 0.5340) và tỉ lệ bác bỏ giảm còn 16.7% đến 26.7%, vẫn cao hơn 5%. Giải thích hợp lý (không kiểm chứng riêng): sai số USD lớn dần theo mức giá nên độ lớn của phần dư không đồng đều theo thời gian. Phép đo phụ trên log-return của chuỗi sau khi điền đều thấp hơn chuỗi gốc (Q = 34.92) từ 7% (cubic spline) đến 20% (tuyến tính), một chênh lệch nhỏ.
 - **Forward fill là phương pháp duy nhất không dùng thông tin tương lai** (các phương pháp còn lại dùng giá sau khoảng trống), nên là lựa chọn duy nhất hợp lệ khi dự báo thời gian thực dù kém chính xác nhất.
 - **Cài đặt:** `interpolate("polynomial", order=3)` của pandas trùng cubic spline (sai khác tối đa 5.7e-14), nên đa thức bậc 2 và 3 được cài thủ công; `interpolate("spline")` mặc định là smoothing spline (không đi qua điểm đã biết) nên không dùng.
 - **Hạn chế:** khoảng trống MCAR chủ yếu là điểm đơn lẻ, trong khi dữ liệu thật thường mất thành đoạn dài; chuỗi AAPL thật không có khoảng trống nên bước này chỉ là thí nghiệm có kiểm soát.

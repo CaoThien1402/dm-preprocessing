@@ -6,44 +6,82 @@
       "MAE": 0.750958,
       "RMSE": 1.607117,
       "MAPE_%": 1.520806,
-      "LB_stat": 28.725051,
-      "LB_pvalue": 0.00138
+      "LB_resid_stat": 52.522831,
+      "LB_resid_p": 0.0,
+      "LB_rel_stat": 11.131859,
+      "LB_rel_p": 0.347338,
+      "LB_ret_stat": 28.725051,
+      "LB_ret_p": 0.00138
     },
     "linear": {
       "MAE": 0.559521,
       "RMSE": 1.119784,
       "MAPE_%": 1.044081,
-      "LB_stat": 27.872968,
-      "LB_pvalue": 0.001892
+      "LB_resid_stat": 29.737642,
+      "LB_resid_p": 0.000945,
+      "LB_rel_stat": 10.51313,
+      "LB_rel_p": 0.396684,
+      "LB_ret_stat": 27.872968,
+      "LB_ret_p": 0.001892
     },
     "poly2": {
       "MAE": 0.566448,
       "RMSE": 1.167306,
       "MAPE_%": 1.120457,
-      "LB_stat": 32.133629,
-      "LB_pvalue": 0.00038
+      "LB_resid_stat": 46.578217,
+      "LB_resid_p": 1e-06,
+      "LB_rel_stat": 8.979796,
+      "LB_rel_p": 0.534022,
+      "LB_ret_stat": 32.133629,
+      "LB_ret_p": 0.00038
     },
     "poly3": {
       "MAE": 0.5345,
       "RMSE": 1.115602,
       "MAPE_%": 1.092324,
-      "LB_stat": 31.298436,
-      "LB_pvalue": 0.000524
+      "LB_resid_stat": 32.194295,
+      "LB_resid_p": 0.000372,
+      "LB_rel_stat": 10.896585,
+      "LB_rel_p": 0.365632,
+      "LB_ret_stat": 31.298436,
+      "LB_ret_p": 0.000524
     },
     "cubic_spline": {
       "MAE": 0.536748,
       "RMSE": 1.147506,
       "MAPE_%": 1.082908,
-      "LB_stat": 32.36322,
-      "LB_pvalue": 0.000348
+      "LB_resid_stat": 30.535093,
+      "LB_resid_p": 0.0007,
+      "LB_rel_stat": 9.937498,
+      "LB_rel_p": 0.445994,
+      "LB_ret_stat": 32.36322,
+      "LB_ret_p": 0.000348
     },
     "(chuỗi gốc, không xóa)": {
       "MAE": NaN,
       "RMSE": NaN,
       "MAPE_%": NaN,
-      "LB_stat": 34.915083,
-      "LB_pvalue": 0.000129
+      "LB_resid_stat": NaN,
+      "LB_resid_p": NaN,
+      "LB_rel_stat": NaN,
+      "LB_rel_p": NaN,
+      "LB_ret_stat": 34.915083,
+      "LB_ret_p": 0.000129
     }
+  },
+  "gap_repeat_lb_reject_frac": {
+    "ffill": 0.9,
+    "linear": 0.7667,
+    "poly2": 0.8,
+    "poly3": 0.8,
+    "cubic_spline": 0.7667
+  },
+  "gap_repeat_lb_reject_frac_relative": {
+    "ffill": 0.2,
+    "linear": 0.1667,
+    "poly2": 0.1667,
+    "poly3": 0.2667,
+    "cubic_spline": 0.2667
   },
   "gap_repeat_summary": {
     "MAE_mean": {
